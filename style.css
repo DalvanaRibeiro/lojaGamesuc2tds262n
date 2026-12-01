@@ -1,0 +1,81 @@
+/* Folha de Estilos */
+/* CSS(Cascading Style Sgeets) | Folha de estilo em cascata */
+
+/* 1. CONFIGURAÇÕES GERAIS */
+/* O seletor universal(*) aplica estilos a todos os elementos. */
+
+*{
+    /* Inclui o preenchimento e as bordas no tamanho de elemento*/
+    box-sizing: border-box;
+}
+/* Define a aparência geral da página */
+body{
+    margin: 0; /* Remove a margem padrão */
+    font-family: 'Times New Roman', Times, serif; /*define a fonte do texto*/
+    background: #576f97; /*cor do fundo da página */
+    color: #46c315; /* cor da fonte */
+}
+/*2. CABEÇALHO (HEADER) */
+header{
+    background: #c321a0; /*Cor de fundo do cabeçalho*/
+    text-align: center; /*Centraliza os textos */
+    padding: 32px 16px; /*espaçamento */
+}
+/*3. CONTEÚO PRINCIPAL (MAIN)*/
+main{
+    max-width: 1000px; /*Define a largura máxima do conteúdo */
+    margin: auto; /*Centraliza o conteúdo horizontalmente*/
+    padding: 20px; /*Adiciona o espaçamento interno*/
+}
+/* 4. CATÁLOGO DE JOGOS - CSS GRID*/
+/* O CSS Grid permite organizar elementos em linhas e colunas. Neste projeto, os produtos serão distribuídos em três colunas de tamanho iguais.*/
+.catalogo{
+    display: grid; /*Ativa o CSS grid.*/
+    grid-template-columns: repeat(3, 1fr); /*Cria três colunas iguais*/
+    gap: 16px; /*Espaço entre os produtos */
+}
+/*5. CARDS DOS PRODUTOS E CARRINHO */
+
+/* Podemos utilizar uma vírgula para aplicar as mesmas propriedades CSS a diferentes seletores */
+.produto,
+.carrinho{
+    background: #bbef1e; /*Cor de fundo dos cards*/
+    border-radius: 12px; /*Arredonda os cantos*/
+    padding: 16px; /* Espaçamento interno */
+}
+/*Configuração das imagens dos jogos*/
+.produto img{
+    width: 100%; /* Ocupa toda a largura disponível*/
+    max-height: 260px; /*Limita a altura da imagem*/
+    object-fit: contain; /*Preserva a proporção sem cortar a imagem */
+}
+/* 6. PREÇOS E VALOR TOTAL */
+.preco,
+.total{
+    color: aqua; /*Destaca os valores em azul*/
+    font-size: 1.3rem; /*Aumenta o tamanho do texto*/
+    font-weight: bold; /*Aplica negrito */
+     
+}
+/* 7. CONTROLE DE QUANTIDADE - FLEXBOX*/
+.quantidade{
+    display: flex; /*Ativa o flexbox - deixa flexível*/
+    align-items: center; /*Alinhamento central*/
+    justify-content:space-between; /*Distribui os itens horizontalmente*/
+    gap: 12px; /*Define os espaços entre os elementos */
+}
+/*8. ESTILIZAÇÃO DOS BOTÕES */
+button{
+    background: #0f2172; /*Cor de fundo do botão */
+    columns: #218234; /*cor do texto*/
+    border: 0; /*Remove a borda padrão*/
+    border-radius: 6px; /*Arredonda os cantos*/
+    padding: 12px; /*Espaçamento interno */
+    cursor: pointer; /*Transforma cursor em mão*/
+    font-size: 1rem; /**define o tamanho do texto*/
+
+}
+/* A pseudoclasse :hover aplica um estilo quando o usuário posiciona o mouse sobre o elemento*/
+button:hover{
+    background:lawngreen; /*quando passar o mouse no botão muda a cor*/
+}
