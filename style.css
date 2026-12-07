@@ -79,3 +79,67 @@ button{
 button:hover{
     background:lawngreen; /*quando passar o mouse no botão muda a cor*/
 }
+/*Estilo para botão secundário*/
+.secundario{
+    background: #c321a0;
+}
+/*9. ACESSIBILIDADE E NAVEGAÇÃO*/
+/* A pseudoclasse :focus-visible destaca os elementos que recebem foco visível, especialmente durante a navegação utilizando a tecla TAB*/
+button:focus-visible,
+input:focus-visible,
+select:focus-visible{
+    outline: 3px solid #ffcf70; /*Adiciona um contorno amarelo */
+}
+/*10. CARRINHO DE COMPRAS*/
+.carrinho{
+    /*Cria um espaço entre catálogo e carrinho */
+    margin-top: 24px;
+}
+
+/*11. FORMULÁRIOS */
+/*Estilização dos rótulos dos campos*/
+label{
+    display: block; /*Faz o rótulo ocupar uma linha própria*/
+    margin-top: 16px; /*Espaçamento superior*/
+    margin-bottom: 6px; /*Espaçamento inferior*/
+}
+/*
+input -> campo de entrada de dados
+select -> campo de seleção de opções
+*/
+input,
+select{
+    width: 100%; /*Ocupa toda a largura disponível*/
+    padding: 10px; /*Espaçamento interno*/
+    border-radius: 6px; /*Arredonda os cantos*/
+    border: 1px solid #aaa; /*Adiciona uma borda cinza*/
+    font-size: 1rem;/*Define o tamanho do texto*/
+}
+/*RODAPÉ*/
+footer{
+    text-align: center; /*Centraliza o texto do rodapé*/
+    padding: 20px; /*adiciona espaçamento interno*/
+    color: #576f97; /*define cor do texto */
+
+}
+/*
+13. RESPONSIVIDADE - MEDIA QUERIES
+
+As Media Queries premitem adaptar o layout de acordo com o tamanho da tela do dispositivo
+Computadores: 3 colunas
+Tablets: 2 colunas
+Celulares: 1 coluna
+/* Telas com largura de até 700pixels */
+
+@media(max-width: 700px){
+    .catalogo{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/*Telas com largura de até 400 pixels*/
+@media(max-width:400px){
+    .catalogo{
+        grid-template-columns: 1fr;
+    }
+}
