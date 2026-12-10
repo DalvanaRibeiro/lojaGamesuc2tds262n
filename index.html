@@ -1,346 +1,208 @@
-// ======================================================
-// 🎮 DEV GAMES — SENAC SÃO LEOPOLDO
-// ======================================================
+<!DOCTYPE html>
+<html lang="pt-BR">
 
-// ARRAYS: armazenam vários valores em uma única variável.
-// Cada índice representa o mesmo jogo nos três arrays.
-// Lembre-se: os índices começam em 0.
+<head>
+    <!-- Configura os caracteres e a adaptação da página às telas. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-const nomes = [
-    'God of War Ragnarök',
-    'Spider-Man 2',
-    'EA Sports FC 26',
-    'Gran Turismo 7',
-    'Hogwarts Legacy',
-    'The Last of Us Part I'
-];
+    <!-- Título exibido na aba do navegador. -->
+    <title>Dev Games</title>
 
-const precos = [199.90, 249.90, 299.90, 179.90, 149.90, 199.90];
+    <!-- Conecta o HTML ao arquivo CSS. -->
+    <link rel="stylesheet" href="style.css">
+</head>
 
-// Inicialmente, nenhum jogo foi adicionado ao carrinho.
-let quantidades = [0, 0, 0, 0, 0, 0];
+<body>
 
-// Exemplo:
-// nomes[0]       → God of War Ragnarök
-// precos[0]      → 199.90
-// quantidades[0] → 0
+    <!-- CABEÇALHO: apresenta a identidade do site. -->
+    <header>
+        <h1>🎮 DEV GAMES DA 262N</h1>
+        <p>Seu próximo nível começa aqui.</p>
+        <small>Senac São Leopoldo | Tecnologia</small>
+    </header>
 
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
 
-// ======================================================
-// 1. ADICIONAR JOGO
-// ======================================================
+        <h2>Jogos para todos e todas 🚀🚀🚀</h2>
 
-// Uma função é um bloco de código que realiza uma tarefa.
-// O parâmetro "indice" recebe a posição do jogo escolhido.
-// Exemplo de chamada: adicionarJogo(0).
+        <!-- CATÁLOGO: agrupa todos os produtos da loja. -->
+        <section class="catalogo">
 
-function adicionarJogo(indice) {
+            <!--
+                Cada article representa um produto.
+                class: permite aplicar estilos CSS.
+                src: indica o caminho da imagem.
+                alt: descreve a imagem.
+                onclick: executa uma função JavaScript ao clicar.
+                id: identifica um elemento único no HTML.
+            -->
 
-    // Pega a quantidade atual e soma 1.
-    // Exemplo: se a quantidade era 2, passa a ser 3.
-    quantidades[indice] = quantidades[indice] + 1;
+            <!-- PRODUTO 1 - Índice 0 -->
+            <article class="produto">
 
-    // Chama outra função para atualizar o HTML.
-    atualizarTela();
-}
+                <img src="imagens/godofwar.webp" alt="God of War Ragnarök">
+                <h3>God of War Ragnarök</h3>
+                <p class="preco">R$ 199,90</p>
 
+                <!-- Controles para alterar a quantidade do produto. -->
+                <div class="quantidade">
 
-// ======================================================
-// 2. REMOVER JOGO
-// ======================================================
+                    <!-- Remove uma unidade do jogo. -->
+                    <button onclick="removerJogo(0)">−</button>
 
-function removerJogo(indice) {
+                    <!-- Quantidade atualizada pelo JavaScript. -->
+                    <span id="qtd0">0</span>
 
-    // O if verifica se a quantidade é maior que zero.
-    // Isso impede que a quantidade fique negativa.
-    if (quantidades[indice] > 0) {
+                    <!-- Adiciona uma unidade do jogo. -->
+                    <button onclick="adicionarJogo(0)">+</button>
 
-        // Subtrai uma unidade da quantidade atual.
-        quantidades[indice] = quantidades[indice] - 1;
-    }
+                </div>
+            </article>
 
-    atualizarTela();
-}
+            <!-- PRODUTO 2 - Índice 1 -->
+            <article class="produto">
 
+                <img src="imagens/homiaranha.jpg" alt="Spider-Man 2">
+                <h3>Spider-Man 2</h3>
+                <p class="preco">R$ 249,90</p>
 
-// ======================================================
-// 3. CALCULAR SUBTOTAL
-// ======================================================
+                <div class="quantidade">
+                    <button onclick="removerJogo(1)">−</button>
+                    <span id="qtd1">0</span>
+                    <button onclick="adicionarJogo(1)">+</button>
+                </div>
 
-// Esta função não recebe parâmetros, pois utiliza
-// os arrays que já foram declarados.
+            </article>
 
-function calcularSubtotal() {
+            <!-- PRODUTO 3 - Índice 2 -->
+            <article class="produto">
 
-    // Variável que acumula os valores da compra.
-    let subtotal = 0;
+                <img src="imagens/fifa.jpg" alt="EA Sports FC 26">
+                <h3>EA Sports FC 26</h3>
+                <p class="preco">R$ 299,90</p>
 
-    // FOR: estrutura que repete instruções.
-    // let i = 0       → começa na posição zero.
-    // precos.length   → quantidade de elementos do array.
-    // i++             → aumenta i em uma unidade.
+                <div class="quantidade">
+                    <button onclick="removerJogo(2)">−</button>
+                    <span id="qtd2">0</span>
+                    <button onclick="adicionarJogo(2)">+</button>
+                </div>
 
-    for (let i = 0; i < precos.length; i++) {
+            </article>
 
-        // Multiplica o preço pela quantidade e acumula.
-        // Exemplo: 199.90 * 2 = 399.80.
-        subtotal = subtotal + precos[i] * quantidades[i];
-    }
+            <!-- PRODUTO 4 - Índice 3 -->
+            <article class="produto">
 
-    // RETURN: devolve o resultado para quem chamou a função.
-    return subtotal;
-}
+                <img src="imagens/granturis.webp" alt="Gran Turismo 7">
+                <h3>Gran Turismo 7</h3>
+                <p class="preco">R$ 179,90</p>
 
+                <div class="quantidade">
+                    <button onclick="removerJogo(3)">−</button>
+                    <span id="qtd3">0</span>
+                    <button onclick="adicionarJogo(3)">+</button>
+                </div>
 
-// ======================================================
-// 4. CALCULAR DESCONTO
-// ======================================================
+            </article>
 
-// Recebe o subtotal como parâmetro.
-// Exemplo: calcularDesconto(200).
+            <!-- PRODUTO 5 - Índice 4 -->
+            <article class="produto">
 
-function calcularDesconto(subtotal) {
+                <img src="imagens/gta.webp" alt="GTA VI">
+                <h3>GTA VI</h3>
+                <p class="preco">R$ 149,90</p>
 
-    let percentual = 0;
+                <div class="quantidade">
+                    <button onclick="removerJogo(4)">−</button>
+                    <span id="qtd4">0</span>
+                    <button onclick="adicionarJogo(4)">+</button>
+                </div>
 
-    // DOM: permite que o JavaScript acesse o HTML.
-    // document       → representa o documento HTML.
-    // getElementById → procura um elemento pelo seu id.
-    // value          → captura o valor de um campo.
+            </article>
 
-    let pagamento = document.getElementById('pagamento').value;
+            <!-- PRODUTO 6 - Índice 5 -->
+            <article class="produto">
 
-    // trim()        → remove espaços do início e do final.
-    // toUpperCase() → transforma o texto em maiúsculas.
-    // Exemplo: " dev10 " transforma-se em "DEV10".
+                <img src="imagens/last.webp" alt="The Last of Us Part I">
+                <h3>The Last of Us Part I</h3>
+                <p class="preco">R$ 199,90</p>
 
-    let cupom = document.getElementById('cupom')
-        .value.trim().toUpperCase();
+                <div class="quantidade">
+                    <button onclick="removerJogo(5)">−</button>
+                    <span id="qtd5">0</span>
+                    <button onclick="adicionarJogo(5)">+</button>
+                </div>
 
-    // === compara se os valores e tipos são iguais.
-    // Se o pagamento for Pix, adiciona 5% de desconto.
-    if (pagamento === 'pix') {
-        percentual = percentual + 0.05;
-    }
+            </article>
 
-    // Se o cupom estiver correto, adiciona mais 10%.
-    if (cupom === 'DEV10') {
-        percentual = percentual + 0.10;
-    }
+        </section>
 
-    // Os descontos são cumulativos: 5% + 10% = 15%.
-    // Exemplo: 200 * 0.15 = 30 reais de desconto.
+        <!-- CARRINHO DE COMPRAS -->
+        <section class="carrinho">
 
-    return subtotal * percentual;
-}
+            <h2>🛒 Carrinho de compras</h2>
 
+            <!-- Lista preenchida pelo JavaScript com os jogos selecionados. -->
+            <ul id="lista"></ul>
 
-// ======================================================
-// 5. CALCULAR TOTAL
-// ======================================================
+            <!-- Campo para digitar o cupom de desconto. -->
+            <label for="cupom">Cupom promocional (DEV10)</label>
 
-function calcularTotal() {
+            <!-- oninput executa a função sempre que o usuário digita. -->
+            <input
+                id="cupom"
+                type="text"
+                oninput="atualizarTela()"
+                placeholder="Digite o cupom"
+            >
 
-    // Chama a função e guarda o valor retornado.
-    let subtotal = calcularSubtotal();
+            <!-- Exibe a mensagem de validação do cupom. -->
+            <p id="avisoCupom"></p>
 
-    // Subtrai o desconto do subtotal.
-    // Exemplo: 200 - 30 = 170.
-    return subtotal - calcularDesconto(subtotal);
-}
+            <!-- Seleção da forma de pagamento. -->
+            <label for="pagamento">Forma de pagamento</label>
 
+            <!-- onchange executa a função quando a opção é alterada. -->
+            <select id="pagamento" onchange="atualizarTela()">
 
-// ======================================================
-// 6. FORMATAR MOEDA
-// ======================================================
+                <option value="pix">Pix (5% de desconto)</option>
+                <option value="credito">Cartão de crédito</option>
+                <option value="debito">Cartão de débito</option>
 
-// Recebe um número e devolve um texto em reais.
-// Exemplo: formatarMoeda(199.9) → R$ 199,90.
+            </select>
 
-function formatarMoeda(valor) {
+            <!-- Valores calculados e atualizados pelo JavaScript. -->
+            <p>Subtotal: <strong id="subtotal"></strong></p>
 
-    // toLocaleString() é um método nativo do JavaScript.
-    // pt-BR    → padrão brasileiro.
-    // currency → formatação monetária.
-    // BRL      → Real brasileiro.
+            <p>Desconto: <strong id="desconto"></strong></p>
 
-    return valor.toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-    });
-}
+            <p class="total">Total: <strong id="total"></strong></p>
 
+            <!-- Executa a função responsável por finalizar a compra. -->
+            <button onclick="finalizarCompra()">
+                Finalizar compra
+            </button>
 
-// ======================================================
-// 7. ATUALIZAR A TELA
-// ======================================================
+            <!-- Executa a função responsável por zerar o carrinho. -->
+            <button class="secundario" onclick="limparCarrinho()">
+                Limpar carrinho
+            </button>
 
-// Esta função conecta os dados do JavaScript ao HTML.
-// Sempre que o carrinho mudar, ela deverá ser executada.
+            <!-- Exibe mensagens de sucesso ou erro. -->
+            <p id="mensagem" role="status"></p>
 
-function atualizarTela() {
+        </section>
 
-    // Localiza o elemento HTML com id="lista".
-    let lista = document.getElementById('lista');
+    </main>
 
-    // textContent permite alterar o texto de um elemento.
-    // As aspas vazias limpam o conteúdo anterior.
-    lista.textContent = '';
+    <!-- RODAPÉ: informações complementares do site. -->
+    <footer>
+        Projeto educacional • Preços fictícios • Sem vendas reais
+    </footer>
 
-    document.getElementById('mensagem').textContent = '';
+    <!-- Conecta o HTML ao JavaScript responsável pela lógica do sistema. -->
+    <script src="script.js"></script>
 
-    // Percorre todos os jogos do catálogo.
-    for (let i = 0; i < nomes.length; i++) {
-
-        // O operador + também permite juntar textos.
-        // 'qtd' + 0 → 'qtd0'
-        // 'qtd' + 1 → 'qtd1'
-        // Assim, localizamos o elemento de cada jogo.
-
-        document.getElementById('qtd' + i)
-            .textContent = quantidades[i];
-
-        // Mostra no carrinho somente os jogos selecionados.
-        if (quantidades[i] > 0) {
-
-            // createElement() cria um elemento HTML.
-            // li representa um item de lista.
-            let item = document.createElement('li');
-
-            // Monta o texto com quantidade, nome e preço.
-            // Exemplo: 2 × Spider-Man 2 — R$ 499,80.
-
-            item.textContent = quantidades[i] +
-                ' × ' + nomes[i] +
-                ' — ' + formatarMoeda(precos[i] * quantidades[i]);
-
-            // appendChild() adiciona o item dentro da lista.
-            lista.appendChild(item);
-        }
-    }
-
-    // Calcula o subtotal utilizando a função já criada.
-    let subtotal = calcularSubtotal();
-
-    // Verifica se o carrinho está vazio.
-    if (subtotal === 0) {
-        lista.textContent = 'Seu carrinho está vazio.';
-    }
-
-    // Captura o cupom digitado pelo cliente.
-    let cupom = document.getElementById('cupom')
-        .value.trim().toUpperCase();
-
-    // Localiza o elemento que apresentará o aviso.
-    let aviso = document.getElementById('avisoCupom');
-
-    // IF      → se a condição for verdadeira.
-    // ELSE IF → verifica outra condição.
-    // ELSE    → caso nenhuma condição seja verdadeira.
-
-    if (cupom === 'DEV10') {
-        aviso.textContent = 'Cupom válido!';
-
-    } else if (cupom !== '') {
-
-        // !== significa diferente de (valor ou tipo).
-        aviso.textContent = 'Cupom inválido.';
-
-    } else {
-        aviso.textContent = '';
-    }
-
-    // Atualiza os valores apresentados no HTML.
-    // Primeiro calcula, depois formata e, por fim, exibe.
-
-    document.getElementById('subtotal')
-        .textContent = formatarMoeda(subtotal);
-
-    document.getElementById('desconto')
-        .textContent = formatarMoeda(calcularDesconto(subtotal));
-
-    document.getElementById('total')
-        .textContent = formatarMoeda(calcularTotal());
-}
-
-
-// ======================================================
-// 8. FINALIZAR COMPRA
-// ======================================================
-
-// Simula uma compra. Nenhum pagamento real é realizado.
-
-function finalizarCompra() {
-
-    // Localiza o elemento responsável pela mensagem.
-    let mensagem = document.getElementById('mensagem');
-
-    // Se o subtotal for zero, o carrinho está vazio.
-    if (calcularSubtotal() === 0) {
-
-        mensagem.textContent = 'Adicione pelo menos um jogo.';
-
-    } else {
-
-        // Caso contrário, apresenta o total da compra.
-        mensagem.textContent = 'Compra simulada com sucesso! Total: '
-            + formatarMoeda(calcularTotal());
-    }
-}
-
-
-// ======================================================
-// 9. LIMPAR CARRINHO
-// ======================================================
-
-function limparCarrinho() {
-
-    // Percorre o array e atribui zero a todas as posições.
-    // Antes:  [2, 1, 0, 3, 0, 1]
-    // Depois: [0, 0, 0, 0, 0, 0]
-
-    for (let i = 0; i < quantidades.length; i++) {
-        quantidades[i] = 0;
-    }
-
-    // Limpa o campo do cupom.
-    document.getElementById('cupom').value = '';
-
-    // Define Pix como forma de pagamento inicial.
-    document.getElementById('pagamento').value = 'pix';
-
-    // Atualiza as informações na página.
-    atualizarTela();
-}
-
-
-// ======================================================
-// 10. INICIAR O PROGRAMA
-// ======================================================
-
-// Criar uma função não significa executá-la.
-// Precisamos chamar seu nome seguido de parênteses.
-//
-// A chamada abaixo atualiza a página assim que
-// o JavaScript é executado, após o carregamento do HTML.
-
-atualizarTela();
-
-
-// ======================================================
-// RESUMO DOS CONCEITOS
-// ======================================================
-//
-// function  → declara uma função.
-// parâmetro → informação que a função recebe.
-// return    → devolve o resultado de uma função.
-// array     → armazena vários valores.
-// if        → permite tomar decisões.
-// for       → permite repetir instruções.
-// DOM       → permite acessar e modificar o HTML.
-//
-// HTML       → estrutura da página.
-// CSS        → aparência da página.
-// JavaScript → lógica e comportamento da página.
-//
-// ======================================================
+</body>
+</html>
